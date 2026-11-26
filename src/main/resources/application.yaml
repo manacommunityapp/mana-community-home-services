@@ -22,7 +22,7 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
 server:
-  port: ${SERVER_PORT:8092}
+  port: ${SERVER_PORT:8110}
   servlet:
     context-path: /
 
