@@ -45,6 +45,11 @@ public class HomeServiceMarketplaceService {
                 .orElseThrow(() -> new RuntimeException("Provider not found: " + id));
     }
 
+    public HomeServiceMarketplaceBooking getBookingById(Long id) {
+        return bookingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Booking not found: " + id));
+    }
+
     @Transactional
     public HomeServiceMarketplaceBooking bookService(Long communityId, Long residentUserId, Long providerId,
                                           LocalDate date, LocalTime time, String description, String flatNo) {
