@@ -86,6 +86,12 @@ public class PetEntity {
     @Column(name = "status")
     private String status = "ACTIVE"; // ACTIVE, INACTIVE, DECEASED, RELOCATED
 
+    @Column(name = "vaccine_expiry_date")
+    private LocalDate vaccineExpiryDate;
+
+    @Column(name = "last_vaccine_reminder_on")
+    private LocalDate lastVaccineReminderOn;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

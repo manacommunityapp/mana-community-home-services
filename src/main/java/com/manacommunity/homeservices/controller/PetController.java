@@ -16,7 +16,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/pets")
+@RequestMapping({"/pets", "/api/pets"})
 @RequiredArgsConstructor
 public class PetController {
 
@@ -74,7 +74,7 @@ public class PetController {
      * GET /pets/my
      * Get user's registered pets
      */
-    @GetMapping("/my")
+    @GetMapping({"/my", "/mine"})
     public ResponseEntity<List<PetDto>> getMyPets(@AuthenticationPrincipal UserPrincipal principal) {
         HomeServicesTenantSupport.resolveCommunityId(principal, principal != null ? principal.getAppUser() : null, null);
         return ResponseEntity.ok(petRegistryService.getMyPets(principal.getId()));
